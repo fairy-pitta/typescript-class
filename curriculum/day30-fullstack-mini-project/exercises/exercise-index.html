@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO アプリ - Day 30 演習</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    #todo-input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #todo-input:focus {
+      border-color: #4CAF50;
+    }
+    #add-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    #add-btn:hover {
+      background-color: #45a049;
+    }
+    #error-message {
+      color: #e74c3c;
+      margin-bottom: 10px;
+      display: none;
+    }
+    #todo-list {
+      list-style: none;
+    }
+    #todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      background-color: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+    #todo-list li:hover {
+      background-color: #fff8f8;
+    }
+    .todo-title {
+      flex: 1;
+    }
+    .todo-date {
+      color: #999;
+      font-size: 12px;
+      margin-right: 12px;
+    }
+    .delete-btn {
+      padding: 6px 12px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+    .empty-message {
+      text-align: center;
+      color: #999;
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>TODO アプリ</h1>
+
+  <div class="input-area">
+    <input type="text" id="todo-input" placeholder="新しいTODOを入力...">
+    <button id="add-btn">追加</button>
+  </div>
+
+  <p id="error-message"></p>
+
+  <ul id="todo-list">
+    <li class="empty-message">TODOはまだありません。上の入力欄から追加しましょう！</li>
+  </ul>
+
+  <script>
+    // --- 要素の取得 ---
+    var todoInput = document.getElementById("todo-input");
+    var addBtn = document.getElementById("add-btn");
+    var todoList = document.getElementById("todo-list");
+    var errorMessage = document.getElementById("error-message");
+
+    // --- エラーメッセージの表示/非表示 ---
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = "block";
+      setTimeout(function() {
+        errorMessage.style.display = "none";
+      }, 3000);
+    }
+
+    // --- TODO一覧を取得して表示する関数 ---
+    // TODO: fetchTodos 関数を実装してください
+    // 1. fetch("/api/todos") でGETリクエストを送る
+    // 2. レスポンスを response.json() でパースする
+    // 3. result.success が true なら renderTodos(result.data) を呼ぶ
+    async function fetchTodos() {
+      // ここに実装
+    }
+
+    // --- TODOを追加する関数 ---
+    // TODO: addTodo 関数を実装してください
+    // 1. todoInput.value を取得して trim する
+    // 2. 空なら showError("TODOを入力してください") を呼んで return
+    // 3. fetch("/api/todos", { method: "POST", headers: ..., body: ... }) で送信
+    // 4. 成功したら fetchTodos() で一覧を再取得
+    // 5. todoInput.value を空にする
+    async function addTodo() {
+      // ここに実装
+    }
+
+    // --- TODOを削除する関数 ---
+    // TODO: deleteTodo 関数を実装してください
+    // 1. fetch(`/api/todos/${id}`, { method: "DELETE" }) で送信
+    // 2. 成功したら fetchTodos() で一覧を再取得
+    async function deleteTodo(id) {
+      // ここに実装
+    }
+
+    // --- TODOリストを描画する関数 ---
+    // TODO: renderTodos 関数を実装してください
+    // 1. todoList.innerHTML = "" でリストをクリア
+    // 2. todos が空なら「TODOはまだありません」のメッセージを表示
+    // 3. todos.forEach で各TODOのli要素を作成
+    //    - タイトル（span.todo-title）と削除ボタン（button.delete-btn）を含める
+    //    - 削除ボタンのクリックで deleteTodo(todo.id) を呼ぶ
+    // 4. todoList に appendChild で追加
+    function renderTodos(todos) {
+      // ここに実装
+    }
+
+    // --- イベントリスナー ---
+    addBtn.addEventListener("click", function() {
+      addTodo();
+    });
+
+    todoInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        addTodo();
+      }
+    });
+
+    // ページ読み込み時にTODO一覧を取得
+    fetchTodos();
+  </script>
+</body>
+</html>

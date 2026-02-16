@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO アプリ - Day 30 模範解答</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    #todo-input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #todo-input:focus {
+      border-color: #4CAF50;
+    }
+    #add-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    #add-btn:hover {
+      background-color: #45a049;
+    }
+    #error-message {
+      color: #e74c3c;
+      margin-bottom: 10px;
+      display: none;
+      padding: 8px 12px;
+      background-color: #ffeaea;
+      border-radius: 4px;
+    }
+    #todo-count {
+      text-align: right;
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    #todo-list {
+      list-style: none;
+    }
+    #todo-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      background-color: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    #todo-list li:hover {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .todo-content {
+      flex: 1;
+    }
+    .todo-title {
+      font-size: 16px;
+      color: #333;
+    }
+    .todo-date {
+      color: #999;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .delete-btn {
+      padding: 6px 14px;
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.2s;
+      margin-left: 12px;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+    .empty-message {
+      text-align: center;
+      color: #999;
+      padding: 40px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>TODO アプリ</h1>
+  <p class="subtitle">Day 30 - フルスタックミニプロジェクト</p>
+
+  <div class="input-area">
+    <input type="text" id="todo-input" placeholder="新しいTODOを入力...">
+    <button id="add-btn">追加</button>
+  </div>
+
+  <p id="error-message"></p>
+  <p id="todo-count"></p>
+
+  <ul id="todo-list">
+    <li class="empty-message">読み込み中...</li>
+  </ul>
+
+  <script>
+    // --- 要素の取得 ---
+    var todoInput = document.getElementById("todo-input");
+    var addBtn = document.getElementById("add-btn");
+    var todoList = document.getElementById("todo-list");
+    var errorMessage = document.getElementById("error-message");
+    var todoCount = document.getElementById("todo-count");
+
+    // --- ユーティリティ関数 ---
+
+    // エラーメッセージの表示
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = "block";
+      setTimeout(function() {
+        errorMessage.style.display = "none";
+      }, 3000);
+    }
+
+    // 日付のフォーマット
+    function formatDate(dateString) {
+      var date = new Date(dateString);
+      return date.toLocaleDateString("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    // --- API通信関数 ---
+
+    // TODO一覧を取得して表示する
+    async function fetchTodos() {
+      try {
+        var response = await fetch("/api/todos");
+        var result = await response.json();
+
+        if (result.success) {
+          renderTodos(result.data);
+        } else {
+          showError(result.error || "TODOの取得に失敗しました");
+        }
+      } catch (error) {
+        showError("サーバーとの通信に失敗しました");
+        console.error("fetchTodos エラー:", error);
+      }
+    }
+
+    // TODOを追加する
+    async function addTodo() {
+      var title = todoInput.value.trim();
+
+      if (title === "") {
+        showError("TODOを入力してください");
+        todoInput.focus();
+        return;
+      }
+
+      try {
+        var response = await fetch("/api/todos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: title }),
+        });
+
+        var result = await response.json();
+
+        if (result.success) {
+          todoInput.value = "";
+          todoInput.focus();
+          fetchTodos(); // 一覧を再取得
+        } else {
+          showError(result.error || "TODOの追加に失敗しました");
+        }
+      } catch (error) {
+        showError("サーバーとの通信に失敗しました");
+        console.error("addTodo エラー:", error);
+      }
+    }
+
+    // TODOを削除する
+    async function deleteTodo(id) {
+      try {
+        var response = await fetch("/api/todos/" + id, {
+          method: "DELETE",
+        });
+
+        var result = await response.json();
+
+        if (result.success) {
+          fetchTodos(); // 一覧を再取得
+        } else {
+          showError(result.error || "TODOの削除に失敗しました");
+        }
+      } catch (error) {
+        showError("サーバーとの通信に失敗しました");
+        console.error("deleteTodo エラー:", error);
+      }
+    }
+
+    // --- 描画関数 ---
+
+    // TODOリストを描画する
+    function renderTodos(todos) {
+      todoList.innerHTML = "";
+
+      // カウント表示
+      todoCount.textContent = "全 " + todos.length + " 件";
+
+      // TODOが空の場合
+      if (todos.length === 0) {
+        var emptyLi = document.createElement("li");
+        emptyLi.className = "empty-message";
+        emptyLi.textContent = "TODOはまだありません。上の入力欄から追加しましょう！";
+        todoList.appendChild(emptyLi);
+        return;
+      }
+
+      // 各TODOを描画
+      todos.forEach(function(todo) {
+        var li = document.createElement("li");
+
+        // コンテンツエリア（タイトル + 日付）
+        var contentDiv = document.createElement("div");
+        contentDiv.className = "todo-content";
+
+        var titleSpan = document.createElement("span");
+        titleSpan.className = "todo-title";
+        titleSpan.textContent = todo.title;
+
+        var dateDiv = document.createElement("div");
+        dateDiv.className = "todo-date";
+        dateDiv.textContent = formatDate(todo.createdAt);
+
+        contentDiv.appendChild(titleSpan);
+        contentDiv.appendChild(dateDiv);
+
+        // 削除ボタン
+        var deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "削除";
+        deleteBtn.addEventListener("click", function() {
+          deleteTodo(todo.id);
+        });
+
+        li.appendChild(contentDiv);
+        li.appendChild(deleteBtn);
+        todoList.appendChild(li);
+      });
+    }
+
+    // --- イベントリスナー ---
+
+    // 「追加」ボタンのクリック
+    addBtn.addEventListener("click", function() {
+      addTodo();
+    });
+
+    // Enterキーで追加
+    todoInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        addTodo();
+      }
+    });
+
+    // ページ読み込み時にTODO一覧を取得
+    fetchTodos();
+  </script>
+</body>
+</html>

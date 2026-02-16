@@ -1,0 +1,19 @@
+{
+  "name": "typescript-class",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript 30日間学習カリキュラム",
+  "type": "module",
+  "scripts": {
+    "run": "node",
+    "run:ts": "tsx"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0",
+    "@types/express": "^5.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

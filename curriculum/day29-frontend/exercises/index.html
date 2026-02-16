@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOリスト - Day 29 演習</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .input-area {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    #todo-input {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 16px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+    }
+    #add-btn {
+      padding: 8px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #add-btn:hover {
+      background-color: #45a049;
+    }
+    #todo-list {
+      list-style: none;
+      padding: 0;
+    }
+    #todo-list li {
+      padding: 12px;
+      margin-bottom: 8px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    #todo-list li:hover {
+      background-color: #ffcccc;
+    }
+    .hint {
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>TODOリスト</h1>
+
+  <div class="input-area">
+    <input type="text" id="todo-input" placeholder="TODOを入力...">
+    <button id="add-btn">追加</button>
+  </div>
+
+  <p class="hint">※ アイテムをクリックすると削除されます</p>
+
+  <ul id="todo-list"></ul>
+
+  <!--
+    実際にブラウザで動かす場合:
+    1. npx tsc exercises/exercise1.ts --outDir dist --lib dom,es2020 --module es2020
+    2. <script src="dist/exercise1.js"></script> を追加
+
+    この演習では TypeScript のコード理解が目的です
+  -->
+</body>
+</html>
