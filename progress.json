@@ -1,9 +1,9 @@
 {
   "current_day": 1,
   "completed_days": [],
-  "started_at": null,
+  "started_at": "2026-03-01T00:00:00Z",
   "days": {
-    "day01": { "status": "not_started", "completed_at": null, "quiz_score": null, "notes": "" },
+    "day01": { "status": "in_progress", "completed_at": null, "quiz_score": null, "notes": "" },
     "day02": { "status": "not_started", "completed_at": null, "quiz_score": null, "notes": "" },
     "day03": { "status": "not_started", "completed_at": null, "quiz_score": null, "notes": "" },
     "day04": { "status": "not_started", "completed_at": null, "quiz_score": null, "notes": "" },

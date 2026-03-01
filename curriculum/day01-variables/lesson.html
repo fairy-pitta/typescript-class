@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1: 変数と出力</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Header */
+    .day-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    /* Section */
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin: 48px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #2a2a2a;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #c4b5fd;
+      margin: 32px 0 12px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    strong { color: #e0e0e0; }
+
+    /* Code blocks */
+    pre {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 16px 0 24px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+    }
+
+    pre code {
+      color: #e0e0e0;
+    }
+
+    p code, li code {
+      background: #1a1a2e;
+      color: #c4b5fd;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .comment { color: #6b7280; }
+    .keyword { color: #c084fc; }
+    .string { color: #34d399; }
+    .number { color: #fbbf24; }
+    .func { color: #60a5fa; }
+    .template { color: #34d399; }
+    .template-var { color: #fbbf24; }
+
+    /* Callout */
+    .callout {
+      background: #1a1a2e;
+      border-left: 4px solid #6366f1;
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .callout-warn {
+      border-left-color: #f59e0b;
+    }
+
+    .callout p { margin: 0; }
+
+    /* Exercise card */
+    .exercise-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #1e1b34 100%);
+      border: 1px solid #2a2a4a;
+      border-radius: 14px;
+      padding: 28px;
+      margin: 24px 0;
+    }
+
+    .exercise-card h3 {
+      color: #fbbf24;
+      margin-top: 0;
+    }
+
+    .step {
+      background: #0f0f1a;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: #6366f1;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #e0e0e0;
+      font-size: 15px;
+    }
+
+    .todo-code {
+      background: #111;
+      border: 1px dashed #444;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 8px 0;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #888;
+      white-space: pre-wrap;
+    }
+
+    .todo-code .hint { color: #6366f1; font-style: italic; }
+
+    /* Quiz */
+    .quiz-section {
+      margin: 48px 0;
+    }
+
+    .quiz-q {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 20px 0;
+    }
+
+    .quiz-q p:first-child {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .choices {
+      list-style: none;
+      padding: 0;
+    }
+
+    .choices li {
+      padding: 10px 16px;
+      margin: 6px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 14px;
+      color: #ccc;
+      border: 1px solid transparent;
+    }
+
+    .choices li:hover {
+      background: #2a2a4a;
+      border-color: #6366f1;
+    }
+
+    .choices li.correct {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #34d399;
+    }
+
+    .choices li.wrong {
+      background: #4c1d1d;
+      border-color: #f87171;
+      color: #f87171;
+    }
+
+    .explanation {
+      display: none;
+      background: #0f1f0f;
+      border-left: 3px solid #34d399;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #a7f3d0;
+    }
+
+    /* Summary */
+    .summary-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .summary-list li {
+      padding: 8px 0;
+      padding-left: 24px;
+      position: relative;
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    .summary-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      color: #34d399;
+      font-weight: bold;
+    }
+
+    .next-preview {
+      background: linear-gradient(135deg, #1a1a2e 0%, #1b1e34 100%);
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .next-preview .arrow {
+      font-size: 28px;
+      color: #6366f1;
+    }
+
+    .next-preview .label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .next-preview .title {
+      font-weight: 600;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    /* Editor */
+    .editor-wrap {
+      position: relative;
+      margin: 16px 0;
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 260px;
+      background: #111118;
+      color: #e0e0e0;
+      border: 2px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 20px;
+      font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+      tab-size: 2;
+    }
+
+    .code-editor:focus {
+      border-color: #6366f1;
+    }
+
+    .editor-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-run:hover { opacity: 0.9; }
+    .btn-run:active { transform: scale(0.97); }
+
+    .btn-reset {
+      background: transparent;
+      color: #888;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .btn-reset:hover { border-color: #666; color: #ccc; }
+
+    .btn-hint {
+      background: transparent;
+      color: #fbbf24;
+      border: 1px solid #44390a;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-left: auto;
+    }
+
+    .btn-hint:hover { border-color: #fbbf24; }
+
+    .output-area {
+      background: #0a0a0f;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      margin-top: 12px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #14141f;
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .output-body {
+      padding: 16px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .output-line { color: #e0e0e0; }
+    .output-error { color: #f87171; }
+
+    .output-success {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #34d399;
+      border-radius: 50%;
+    }
+
+    .output-fail {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #f87171;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <span class="day-badge">Day 1 / 30</span>
+    <h1>変数と出力</h1>
+    <p class="subtitle">データに名前をつけて保存し、画面に表示する方法を学びます</p>
+
+    <!-- 理解パート -->
+    <h2>理解パート</h2>
+
+    <h3>変数とは？</h3>
+    <p>プログラミングにおける<strong>変数</strong>とは、データに名前をつけて保存しておく仕組みです。<br>
+    「名前のついた箱」をイメージしてください。箱に名前を書いて、中にデータを入れておくことで、後からその名前でデータを取り出せます。</p>
+
+    <h3>let と const</h3>
+    <p>JavaScriptでは変数を作るのに <code>let</code> と <code>const</code> を使います。</p>
+
+<pre><code><span class="comment">// let: 後から値を変更できる変数</span>
+<span class="keyword">let</span> age = <span class="number">25</span>;
+age = <span class="number">26</span>; <span class="comment">// OK! 値を更新できる</span>
+
+<span class="comment">// const: 一度決めたら変更できない変数（定数）</span>
+<span class="keyword">const</span> name = <span class="string">"太郎"</span>;
+<span class="comment">// name = "次郎";  // エラー！ const は変更できない</span></code></pre>
+
+    <div class="callout">
+      <p><strong>使い分けのルール：</strong>基本は <code>const</code> を使う。後から値が変わる場合だけ <code>let</code> を使う。<code>var</code> は古い書き方なので使わない。</p>
+    </div>
+
+    <h3>console.log() で出力する</h3>
+    <p><code>console.log()</code> は、カッコの中の値をターミナル（画面）に表示する命令です。</p>
+
+<pre><code><span class="keyword">const</span> greeting = <span class="string">"こんにちは！"</span>;
+<span class="func">console.log</span>(greeting); <span class="comment">// こんにちは！</span>
+
+<span class="keyword">const</span> price = <span class="number">500</span>;
+<span class="func">console.log</span>(price); <span class="comment">// 500</span>
+
+<span class="comment">// 複数の値をカンマで区切って表示できる</span>
+<span class="keyword">const</span> item = <span class="string">"りんご"</span>;
+<span class="func">console.log</span>(item, <span class="string">"は"</span>, price, <span class="string">"円です"</span>); <span class="comment">// りんご は 500 円です</span></code></pre>
+
+    <h3>テンプレートリテラル</h3>
+    <p>バッククォート <code>`</code> で囲み、<code>${}</code> を使うと変数を文字列に埋め込めます。</p>
+
+<pre><code><span class="keyword">const</span> name = <span class="string">"花子"</span>;
+<span class="keyword">const</span> age = <span class="number">20</span>;
+
+<span class="comment">// 文字列の連結（+ を使う方法）</span>
+<span class="func">console.log</span>(<span class="string">"私の名前は"</span> + name + <span class="string">"です。"</span> + age + <span class="string">"歳です。"</span>);
+
+<span class="comment">// テンプレートリテラル（バッククォートと ${} を使う方法）</span>
+<span class="func">console.log</span>(<span class="template">`私の名前は<span class="template-var">${name}</span>です。<span class="template-var">${age}</span>歳です。`</span>);
+
+<span class="comment">// どちらも同じ結果: 私の名前は花子です。20歳です。</span></code></pre>
+
+    <div class="callout">
+      <p>テンプレートリテラルの方が読みやすいので、こちらを使うのがおすすめです。</p>
+    </div>
+
+    <h3>数値と文字列に注意！</h3>
+    <p>数値はそのまま、文字列はクォートで囲みます。<code>+</code> の動きが変わるので注意！</p>
+
+<pre><code><span class="keyword">const</span> num1 = <span class="number">100</span>;       <span class="comment">// これは数値</span>
+<span class="keyword">const</span> num2 = <span class="string">"100"</span>;     <span class="comment">// これは文字列</span>
+
+<span class="func">console.log</span>(num1 + <span class="number">50</span>);  <span class="comment">// 150（数値の足し算）</span>
+<span class="func">console.log</span>(num2 + <span class="number">50</span>);  <span class="comment">// "10050"（文字列の結合になる！）</span></code></pre>
+
+    <div class="callout callout-warn">
+      <p>クォートで囲むと数値ではなく文字列になります。<code>"100" + 50</code> は <code>"10050"</code> になる！</p>
+    </div>
+
+    <h3>変数の命名ルール</h3>
+
+<pre><code><span class="comment">// OK な名前</span>
+<span class="keyword">const</span> userName = <span class="string">"太郎"</span>;     <span class="comment">// キャメルケース（推奨）</span>
+<span class="keyword">const</span> total_price = <span class="number">1000</span>;    <span class="comment">// スネークケース</span>
+<span class="keyword">const</span> MAX_COUNT = <span class="number">99</span>;        <span class="comment">// 定数は大文字+アンダースコアもOK</span>
+
+<span class="comment">// NG な名前</span>
+<span class="comment">// const 1name = "太郎";     // 数字で始まるのはNG</span>
+<span class="comment">// const my-name = "太郎";   // ハイフンはNG</span>
+<span class="comment">// const let = "太郎";       // 予約語はNG</span></code></pre>
+
+    <!-- 演習パート -->
+    <h2>演習パート</h2>
+
+    <div class="exercise-card">
+      <h3>演習: 自己紹介プログラム</h3>
+      <p>自分の情報を変数に入れて、自己紹介を表示するプログラムを作りましょう！<br>
+      下のエディタに直接コードを書いて、<strong>「実行」</strong>ボタンを押してみてください。</p>
+
+      <p style="font-size: 14px; color: #aaa; margin-bottom: 4px;">やること:</p>
+      <div style="font-size: 14px; color: #ccc; margin-bottom: 16px; padding-left: 16px; line-height: 2;">
+        <strong style="color: #c4b5fd;">Step 1:</strong> 名前・年齢・趣味をそれぞれ変数に入れる（名前と趣味は <code>const</code>、年齢は <code>let</code>）<br>
+        <strong style="color: #c4b5fd;">Step 2:</strong> テンプレートリテラルで自己紹介を <code>console.log()</code> する<br>
+        <strong style="color: #c4b5fd;">Step 3:</strong> 年齢を1つ増やして「来年は○歳になります」と表示する
+      </div>
+
+      <div class="editor-wrap">
+        <textarea id="codeEditor" class="code-editor" spellcheck="false">// --- Step 1: 変数を宣言しよう ---
+
+// 自分の名前を const で宣言しよう
+
+
+// 自分の年齢を let で宣言しよう
+
+
+// 自分の趣味を const で宣言しよう
+
+
+// --- Step 2: 自己紹介を表示しよう ---
+
+// テンプレートリテラルを使って表示してみよう
+// 「こんにちは！私の名前は○○です。」
+// 「年齢は○○歳です。」
+// 「趣味は○○です。」
+
+
+// --- Step 3: 来年の年齢を計算して表示しよう ---
+
+// age を 1 増やそう（age += 1）
+
+// 「来年は○○歳になります。」と表示しよう
+
+</textarea>
+      </div>
+
+      <div class="editor-actions">
+        <button class="btn-run" onclick="runCode()">&#9654; 実行</button>
+        <button class="btn-reset" onclick="resetCode()">リセット</button>
+        <button class="btn-hint" id="hintBtn" onclick="showHint()">ヒント</button>
+      </div>
+
+      <div class="output-area" id="outputArea">
+        <div class="output-header">
+          <span>出力</span>
+          <span id="outputStatus"></span>
+        </div>
+        <div class="output-body" id="outputBody"></div>
+      </div>
+    </div>
+
+    <!-- クイズ -->
+    <h2 class="quiz-section">クイズ</h2>
+
+    <div class="quiz-q" id="q1">
+      <p>Q1: <code>const</code> で宣言した変数に新しい値を代入すると何が起こる？</p>
+      <ul class="choices">
+        <li onclick="checkAnswer(this, false)">A) 値が更新される</li>
+        <li onclick="checkAnswer(this, true)">B) エラーが発生する</li>
+        <li onclick="checkAnswer(this, false)">C) 何も起こらない（無視される）</li>
+        <li onclick="checkAnswer(this, false)">D) undefined になる</li>
+      </ul>
+      <div class="explanation"><strong>正解！</strong> <code>const</code> は定数なので、再代入すると <code>TypeError: Assignment to constant variable.</code> エラーが出ます。</div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <p>Q2: 次のコードの出力は何か？<br><code>const x = "5"; const y = 3; console.log(x + y);</code></p>
+      <ul class="choices">
+        <li onclick="checkAnswer(this, false)">A) 8</li>
+        <li onclick="checkAnswer(this, true)">B) "53"</li>
+        <li onclick="checkAnswer(this, false)">C) "8"</li>
+        <li onclick="checkAnswer(this, false)">D) エラー</li>
+      </ul>
+      <div class="explanation"><strong>正解！</strong> <code>x</code> は文字列 <code>"5"</code> なので、<code>+</code> は文字列結合として動作します。数値の <code>3</code> も文字列に変換されて <code>"53"</code> になります。</div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <p>Q3: テンプレートリテラルで正しい書き方はどれ？</p>
+      <ul class="choices">
+        <li onclick="checkAnswer(this, false)">A) "こんにちは、${name}さん"</li>
+        <li onclick="checkAnswer(this, false)">B) 'こんにちは、${name}さん'</li>
+        <li onclick="checkAnswer(this, true)">C) `こんにちは、${name}さん`</li>
+        <li onclick="checkAnswer(this, false)">D) (こんにちは、${name}さん)</li>
+      </ul>
+      <div class="explanation"><strong>正解！</strong> テンプレートリテラルはバッククォート（<code>`</code>）で囲む必要があります。ダブルクォートやシングルクォートでは <code>${...}</code> が展開されません。</div>
+    </div>
+
+    <!-- まとめ -->
+    <h2>今日学んだこと</h2>
+    <ul class="summary-list">
+      <li><code>let</code> と <code>const</code> を使って変数を宣言する方法</li>
+      <li><code>console.log()</code> で値を表示する方法</li>
+      <li>文字列（<code>""</code> <code>''</code> <code>``</code>）と数値の違い</li>
+      <li>テンプレートリテラル（<code>`${変数}`</code>）で変数を埋め込む方法</li>
+      <li>変数の命名ルール</li>
+    </ul>
+
+    <!-- Next -->
+    <div class="next-preview">
+      <span class="arrow">&#8594;</span>
+      <div>
+        <div class="label">Next: Day 2</div>
+        <div class="title">データ型 - string, number, boolean, null, undefined と typeof</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- Code Editor ---
+    const initialCode = document.getElementById('codeEditor').value;
+    let hintLevel = 0;
+
+    // Tab key support in textarea
+    document.getElementById('codeEditor').addEventListener('keydown', function(e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = this.selectionStart;
+        const end = this.selectionEnd;
+        this.value = this.value.substring(0, start) + '  ' + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 2;
+      }
+      // Cmd/Ctrl + Enter to run
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        runCode();
+      }
+    });
+
+    function runCode() {
+      const code = document.getElementById('codeEditor').value;
+      const outputArea = document.getElementById('outputArea');
+      const outputBody = document.getElementById('outputBody');
+      const outputStatus = document.getElementById('outputStatus');
+
+      outputArea.style.display = 'block';
+      outputBody.innerHTML = '';
+
+      // Capture console.log
+      const logs = [];
+      const originalLog = console.log;
+
+      try {
+        console.log = function(...args) {
+          logs.push({ type: 'log', text: args.map(a => String(a)).join(' ') });
+        };
+
+        // Use Function constructor to avoid direct eval
+        const fn = new Function(code);
+        fn();
+
+        console.log = originalLog;
+
+        if (logs.length === 0) {
+          outputBody.innerHTML = '<span class="output-error">（何も出力されませんでした。console.log() を使ってみましょう！）</span>';
+          outputStatus.innerHTML = '<span class="output-fail"></span>';
+        } else {
+          logs.forEach(log => {
+            const line = document.createElement('div');
+            line.className = 'output-line';
+            line.textContent = log.text;
+            outputBody.appendChild(line);
+          });
+          outputStatus.innerHTML = '<span class="output-success"></span>';
+        }
+      } catch (err) {
+        console.log = originalLog;
+        outputBody.innerHTML = '<span class="output-error">エラー: ' + err.message + '</span>';
+        outputStatus.innerHTML = '<span class="output-fail"></span>';
+      }
+
+      // Scroll output into view
+      outputArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetCode() {
+      document.getElementById('codeEditor').value = initialCode;
+      document.getElementById('outputArea').style.display = 'none';
+      hintLevel = 0;
+      document.getElementById('hintBtn').textContent = 'ヒント';
+    }
+
+    const hints = [
+      // Hint 1: 方針
+`// ヒント1: こんな形で書いてみよう
+//
+// const myName = "自分の名前";
+// let age = 自分の年齢;
+// const hobby = "自分の趣味";
+//
+// console.log(\`...\${myName}...\`);
+//
+// ※ name だとブラウザの組み込み変数と衝突するので myName を使おう！`,
+
+      // Hint 2: より具体的
+`// ヒント2: もう少し具体的に
+//
+// const myName = "太郎";
+// let age = 25;
+// const hobby = "ゲーム";
+//
+// console.log(\`こんにちは！私の名前は\${myName}です。\`);
+// console.log(\`年齢は\${age}歳です。\`);
+// console.log(\`趣味は\${hobby}です。\`);
+//
+// age += 1;
+// console.log(\`来年は\${age}歳になります。\`);`,
+
+      // Hint 3: 模範解答
+`// === 模範解答 ===
+
+const myName = "太郎";
+let age = 25;
+const hobby = "プログラミング";
+
+console.log(\`こんにちは！私の名前は\${myName}です。\`);
+console.log(\`年齢は\${age}歳です。\`);
+console.log(\`趣味は\${hobby}です。\`);
+
+age += 1;
+console.log(\`来年は\${age}歳になります。\`);`
+    ];
+
+    function showHint() {
+      if (hintLevel < 2) {
+        // ヒント1, 2はアラートで表示
+        alert(hints[hintLevel]);
+        hintLevel++;
+        if (hintLevel === 1) document.getElementById('hintBtn').textContent = 'もっとヒント';
+        if (hintLevel === 2) document.getElementById('hintBtn').textContent = '模範解答を見る';
+      } else {
+        // ヒント3は模範解答をエディタに入れる
+        document.getElementById('codeEditor').value = hints[2];
+        document.getElementById('hintBtn').textContent = 'ヒント';
+        hintLevel = 0;
+      }
+    }
+
+    function checkAnswer(el, isCorrect) {
+      const quiz = el.closest('.quiz-q');
+      const items = quiz.querySelectorAll('.choices li');
+      const explanation = quiz.querySelector('.explanation');
+
+      // 既に回答済みならスキップ
+      if (quiz.dataset.answered === 'true') return;
+      quiz.dataset.answered = 'true';
+
+      items.forEach(li => {
+        li.style.pointerEvents = 'none';
+      });
+
+      if (isCorrect) {
+        el.classList.add('correct');
+        explanation.style.display = 'block';
+      } else {
+        el.classList.add('wrong');
+        // 正解を表示
+        items.forEach(li => {
+          if (li.onclick.toString().includes('true')) {
+            li.classList.add('correct');
+          }
+        });
+        explanation.style.display = 'block';
+        explanation.innerHTML = explanation.innerHTML.replace('正解！', '残念！正解は上のハイライトされた選択肢です。');
+      }
+    }
+  </script>
+</body>
+</html>
